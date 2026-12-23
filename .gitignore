@@ -1,0 +1,3 @@
+# Apple Music preview clips stay local only; export and commit your own master clips instead.
+assets/audio/*.m4a
+.DS_Store
