@@ -20,12 +20,13 @@ function fmtTime(sec) {
   return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
 }
 
-export function createDeck({ tracks, audioA, audioB, onTrackChange, onFxChange, onOverloadTrigger, onToast }) {
+export function createDeck({ tracks, audioA, audioB, onTrackChange, onFxChange, onOverloadTrigger, onWarpChange }) {
   const coverEl = document.getElementById('player-cover');
   const titleEl = document.getElementById('player-title');
   const stateEl = document.getElementById('player-state');
   const timeEl = document.getElementById('player-time');
   const trackNumEl = document.getElementById('player-track-num');
+  const seekInput = document.getElementById('player-seek');
   const ledEl = document.getElementById('player-led');
   const btnPrev = document.getElementById('btn-prev');
   const btnPlay = document.getElementById('btn-play');
@@ -47,6 +48,7 @@ export function createDeck({ tracks, audioA, audioB, onTrackChange, onFxChange, 
   let playing = false;
   let simMode = false;
   let warped = false;
+  let isSeeking = false;
   let muted = false;
   let volume = 0.85;
   let simTime = 0;
@@ -149,6 +151,7 @@ export function createDeck({ tracks, audioA, audioB, onTrackChange, onFxChange, 
     btnWarp.setAttribute('aria-pressed', String(warped));
     btnWarp.textContent = 'WARP';
     metrics.warped = warped;
+    if (onWarpChange) onWarpChange(warped);
   }
 
   function updateUi() {
@@ -175,6 +178,7 @@ export function createDeck({ tracks, audioA, audioB, onTrackChange, onFxChange, 
     const wasPlaying = playing;
     currentIndex = nextIdx;
     simTime = 0;
+    if (seekInput) seekInput.value = '0';
     onTrackChange(tr);
 
     if (!autoPlay) {
@@ -223,7 +227,6 @@ export function createDeck({ tracks, audioA, audioB, onTrackChange, onFxChange, 
         oldDeck.el.pause();
         simMode = true;
         playing = true;
-        onToast('No audio file loaded, running visual simulation.');
       }
     } else {
       const slot = decks[activeSlot];
@@ -242,7 +245,6 @@ export function createDeck({ tracks, audioA, audioB, onTrackChange, onFxChange, 
         simMode = false;
         playing = true;
       } catch {
-        if (!simMode) onToast('No audio file loaded, running visual simulation.');
         simMode = true;
         playing = true;
       }
@@ -311,11 +313,40 @@ export function createDeck({ tracks, audioA, audioB, onTrackChange, onFxChange, 
     });
     d.el.addEventListener('timeupdate', () => {
       if (idx !== activeSlot || simMode) return;
-      if (Number.isFinite(d.el.duration) && d.el.duration > 0) {
-        timeEl.textContent = `${fmtTime(d.el.currentTime)} / ${fmtTime(d.el.duration)}`;
+      const duration = Number.isFinite(d.el.duration) && d.el.duration > 0 ? d.el.duration : 30;
+      timeEl.textContent = `${fmtTime(d.el.currentTime)} / ${fmtTime(duration)}`;
+      if (!isSeeking && seekInput) {
+        seekInput.value = String((d.el.currentTime / duration) * 100);
       }
     });
   });
+
+  if (seekInput) {
+    seekInput.addEventListener('input', () => {
+      isSeeking = true;
+      const slot = decks[activeSlot];
+      const duration = !simMode && Number.isFinite(slot.el.duration) && slot.el.duration > 0 ? slot.el.duration : 30;
+      const targetSec = (Number(seekInput.value) / 100) * duration;
+      timeEl.textContent = `${fmtTime(targetSec)} / ${fmtTime(duration)}`;
+    });
+
+    const commitSeek = () => {
+      if (!isSeeking) return;
+      const slot = decks[activeSlot];
+      const duration = !simMode && Number.isFinite(slot.el.duration) && slot.el.duration > 0 ? slot.el.duration : 30;
+      const targetSec = (Number(seekInput.value) / 100) * duration;
+      if (!simMode) {
+        slot.el.currentTime = targetSec;
+      } else {
+        simTime = targetSec;
+      }
+      isSeeking = false;
+    };
+
+    seekInput.addEventListener('change', commitSeek);
+    seekInput.addEventListener('pointerup', commitSeek);
+    seekInput.addEventListener('touchend', commitSeek);
+  }
 
   btnPrev.addEventListener('click', () => loadTrack(currentIndex - 1, playing));
   btnPlay.addEventListener('click', () => loadTrack(currentIndex, true));
@@ -370,6 +401,9 @@ export function createDeck({ tracks, audioA, audioB, onTrackChange, onFxChange, 
     } else if (playing && simMode) {
       simTime = (simTime + dt * (warped ? 0.72 : 1)) % 30;
       timeEl.textContent = `${fmtTime(simTime)} / 00:30`;
+      if (!isSeeking && seekInput) {
+        seekInput.value = String((simTime / 30) * 100);
+      }
       metrics.bass = 0.3 + Math.abs(Math.sin(simTime * 3.1)) * 0.45;
       metrics.mid = 0.24 + Math.abs(Math.sin(simTime * 2.2 + 1)) * 0.38;
       metrics.high = 0.16 + Math.abs(Math.sin(simTime * 4.5 + 2)) * 0.3;

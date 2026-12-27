@@ -72,8 +72,17 @@ body.overload {
 
 body.is-warped {
   --border: #e6a94e;
-  --yellow: #d7c7ff;
-  filter: saturate(0.88);
+  --yellow: #ffd875;
+  filter: saturate(0.92);
+}
+
+body.overload.is-warped {
+  --border: #ff6b35;
+  --border-dim: #8c1e08;
+  --yellow: #ffb347;
+  --link: #ffcc99;
+  background-color: #1c0502;
+  filter: saturate(1.18) contrast(1.04);
 }
 
 .skip-link {
@@ -843,6 +852,14 @@ code {
   padding: 2px;
 }
 
+.win98-seek-row {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  margin: 1px 0 2px;
+}
+
+.win98-seek-row input[type='range'],
 .win98-vol-row input[type='range'],
 .fx-row input[type='range'] {
   -webkit-appearance: none;
@@ -854,6 +871,7 @@ code {
   cursor: pointer;
 }
 
+.win98-seek-row input[type='range']::-webkit-slider-runnable-track,
 .win98-vol-row input[type='range']::-webkit-slider-runnable-track,
 .fx-row input[type='range']::-webkit-slider-runnable-track {
   height: 5px;
@@ -864,6 +882,7 @@ code {
   border-bottom: 1px solid #fff;
 }
 
+.win98-seek-row input[type='range']::-webkit-slider-thumb,
 .win98-vol-row input[type='range']::-webkit-slider-thumb,
 .fx-row input[type='range']::-webkit-slider-thumb {
   -webkit-appearance: none;
@@ -878,6 +897,7 @@ code {
   border-bottom: 2px solid var(--win-dk);
 }
 
+.win98-seek-row input[type='range']::-moz-range-track,
 .win98-vol-row input[type='range']::-moz-range-track,
 .fx-row input[type='range']::-moz-range-track {
   height: 5px;
@@ -888,6 +908,7 @@ code {
   border-bottom: 1px solid #fff;
 }
 
+.win98-seek-row input[type='range']::-moz-range-thumb,
 .win98-vol-row input[type='range']::-moz-range-thumb,
 .fx-row input[type='range']::-moz-range-thumb {
   width: 10px;
@@ -950,6 +971,23 @@ body.overload .win98-titlebar-green {
 
 body.overload .scope-status {
   color: #ffd93d;
+}
+
+body.is-warped:not(.overload) .win98-titlebar-green {
+  background: linear-gradient(90deg, #3d330c 0%, #7d651d 100%);
+}
+
+body.is-warped:not(.overload) .scope-status {
+  color: #ffd875;
+}
+
+body.overload.is-warped .win98-titlebar-green {
+  background: linear-gradient(90deg, #871408 0%, #c83d0e 55%, #7a1840 100%);
+}
+
+body.overload.is-warped .scope-status {
+  color: #fff099;
+  text-shadow: 0 0 5px #ff5a26;
 }
 
 .side-decor {

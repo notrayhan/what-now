@@ -28,11 +28,18 @@ export function createOscilloscope(canvas, getState) {
     ctx.clearRect(0, 0, width, height);
 
     // Recessed retro CRT scope screen base
-    ctx.fillStyle = overload ? '#240806' : '#090c06';
+    ctx.fillStyle = overload && warped ? '#2a0508' : (overload ? '#240806' : (warped ? '#120f04' : '#090c06'));
     ctx.fillRect(0, 0, width, height);
 
-    // Subtle olive-sage CRT graticule
-    ctx.strokeStyle = overload ? 'rgba(255, 90, 38, 0.2)' : 'rgba(203, 214, 146, 0.14)';
+    // Subtle CRT graticule
+    ctx.strokeStyle =
+      overload && warped
+        ? 'rgba(255, 140, 60, 0.28)'
+        : overload
+          ? 'rgba(255, 90, 38, 0.2)'
+          : warped
+            ? 'rgba(230, 169, 78, 0.2)'
+            : 'rgba(203, 214, 146, 0.14)';
     ctx.lineWidth = 1;
     ctx.beginPath();
     ctx.moveTo(0, height / 2);
@@ -46,9 +53,16 @@ export function createOscilloscope(canvas, getState) {
 
     const midY = height / 2;
     const amp = Math.max(6, height * (0.28 + bass * 0.16 + mid * 0.08));
-    const traceColor = overload ? '#ff5a26' : accent || '#9ed176';
+    const traceColor =
+      overload && warped
+        ? '#ff9a42'
+        : overload
+          ? '#ff5a26'
+          : warped
+            ? '#ffd875'
+            : accent || '#9ed176';
     const samples = waveform.length;
-    const split = fuzz * 5.5 + (overload ? 3.5 : 0);
+    const split = fuzz * 5.5 + (overload ? 3.5 : 0) + (warped && overload ? 2.5 : (warped ? 1.0 : 0));
 
     // Optional echo ghost trail driven by ECHO knob
     const passes = echo > 0.14 ? 2 : 1;

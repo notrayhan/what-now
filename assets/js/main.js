@@ -14,25 +14,32 @@ const toastEl = el('signal-toast');
 const scopeMode = el('scope-mode');
 
 let overload = false;
+let isWarped = false;
 let currentAccent = '#9ed176';
-let toastTimer = 0;
 let typedBuffer = '';
 let activeTab = 'home';
 
-function showToast(msg) {
-  toastEl.textContent = msg;
-  toastEl.hidden = false;
-  clearTimeout(toastTimer);
-  toastTimer = window.setTimeout(() => {
-    toastEl.hidden = true;
-  }, 2600);
+function updateScopeStatus() {
+  if (overload && isWarped) {
+    scopeMode.textContent = 'WARP OVERLOAD';
+  } else if (overload) {
+    scopeMode.textContent = 'OVERLOAD';
+  } else if (isWarped) {
+    scopeMode.textContent = 'WARP 0.72×';
+  } else {
+    scopeMode.textContent = 'CLEAN';
+  }
 }
 
 function setOverload(next) {
   overload = next;
   document.body.classList.toggle('overload', overload);
-  scopeMode.textContent = overload ? 'OVERLOAD' : 'CLEAN';
-  showToast(overload ? 'Overload is on. Type "blur" or lower the sliders to turn it off.' : 'Overload is off.');
+  updateScopeStatus();
+}
+
+function setWarped(next) {
+  isWarped = next;
+  updateScopeStatus();
 }
 
 // Render Linktree links as matching beveled 88x31 web badges (skips empty Bandcamp)
@@ -62,7 +69,7 @@ const deck = createDeck({
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) scope.renderOnce();
   },
   onOverloadTrigger: setOverload,
-  onToast: showToast,
+  onWarpChange: setWarped,
 });
 
 const scope = createOscilloscope(el('scope-canvas'), () => {

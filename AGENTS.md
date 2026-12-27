@@ -5,22 +5,23 @@ Static website for Seattle indie/dreampop band "what now". Pure static HTML, CSS
 Concept: Early-2000s starry personal band homepage (inspired by gakhed.com) with beveled Windows-98 preview player and 88x31 web badges.
 
 ## Architecture
-- `index.html`: Top marquee banner, 3-column early-2000s layout (left Welcome + beveled player + 88x31 badges, center band shrine + Linktree buttons + preview cards + tabs, right Latest Album + Top Single + Scope & FX).
-- `assets/css/styles.css`: Starry night repeating tile, Georgia serif yellow/red title shadow, Windows-98 beveled controls, green CRT borders, mobile stack (`< 960px`), and `prefers-reduced-motion`.
-- `assets/js/data.js`: Track metadata, social links, and bio text. Keep `[FILL IN]` markers until real info is provided.
-- `assets/js/crt-canvas.js`: Compact Scope & FX oscilloscope with RGB fuzz split and echo ghost trail.
-- `assets/js/deck.js`: Dual-deck 200ms crossfading Web Audio preview player, `BLUR` / `FUZZ` / `ECHO` sliders, `WARP 0.72x`, and silent simulation fallback.
-- `assets/js/main.js`: Linktree buttons (skips empty URLs), preview cards, tab switcher (`Home`, `Music`, `Lyrics`), keyboard shortcuts (`Space`, `Escape`), and easter eggs.
-- `assets/audio/`: Local `.m4a` preview clips (gitignored).
+- `index.html`: Top marquee banner, 3-column early-2000s layout (left Welcome + beveled player + scope & fx + Seattle clock, center band shrine + Linktree buttons + tabs, right Latest Album + Top Single + TV decor).
+- `assets/css/styles.css`: Starry repeating tile, Georgia serif yellow/red title shadow, Windows-98 beveled controls, green CRT borders, gakhed-style mobile stack (`< 960px`), and `prefers-reduced-motion`.
+- `assets/js/data.js`: Track metadata, streaming links, and bio text. Keep `[FILL IN]` markers until real info is provided.
+- `assets/js/crt-canvas.js`: Scope & FX oscilloscope with RGB fuzz split, echo ghost trail, and molten overload mode.
+- `assets/js/deck.js`: Dual-deck 200ms crossfading Web Audio player, seek bar, `BLUR` / `FUZZ` / `ECHO` sliders, `WARP` toggle (0.72x tape speed), and silent simulation fallback.
+- `assets/js/main.js`: Linktree buttons, preview cards, tab switcher (`Home`, `Music`, `Lyrics`), keyboard shortcuts (`Space`, `Escape`), and easter eggs.
+- `assets/audio/`: MP3 preview clips (`blur`, `whatever`, `vertigo`, `leave`).
 
 ## Easter Eggs (Preserve When Editing)
 1. Signal Overload mode: Type `blur` anywhere or push both `BLUR` and `FUZZ` knobs to `>= 95%`.
-2. Warp mode: Click the `warp 0.72×` button in `scope & fx` or the `cassette.gif` badge (`0.72x` pitch-dropped playback).
+2. Warp mode: Click the `WARP` button in `scope & fx` or the `cassette.gif` badge (`0.72x` pitch-dropped playback).
+3. Warp Overload: Both modes active simultaneously triggers combined tape-melt theme and `WARP OVERLOAD` readout.
 
 ## Critical Invariants
-- Audio legal rule: Never commit Apple Music `previewUrl` files. Keep `assets/audio/*.m4a` in `.gitignore` until replaced with clips exported from the band's own masters.
 - Honesty: Never invent member names, bios, booking emails, tour dates, or lyrics.
-- Aesthetic guardrails: Zero build step. No generic SaaS card styles or gradient blobs. Start muted until user interaction. Keep the mobile deck touch-usable and collapsible.
+- Aesthetic: Zero build steps or frameworks. Early-2000s personal site styling with beveled controls and retro badges. Start muted until user interaction.
+- Mobile: Keep mobile clean and focused. Hide heavy desktop toys (oscilloscope canvas, sliders, Seattle clock, TV decor) on screens `< 960px`.
 
 ## Commands
 ```bash
@@ -29,6 +30,6 @@ node --check assets/js/*.js       # syntax check
 ```
 
 ## Guardrails
-- Commit author: `rayhan <54970814+notrayhan@users.noreply.github.io>`. Wait for user approval before committing or pushing. Use `git -c http.postBuffer=524288000 push` if artwork pushes hit HTTP 401.
+- Commit approval: Wait for user approval before committing or pushing. Use `git -c http.postBuffer=524288000 push` if artwork pushes hit HTTP 401.
 - Preferred skills: `ponytail`, `simple-english`, `impeccable`.
 - Delegate mechanical tasks (log summaries, diff summaries, boilerplate) to the local `ollama` MCP tool `ask_local` (`model="qwen"` default).
