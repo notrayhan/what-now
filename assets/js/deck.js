@@ -147,7 +147,7 @@ export function createDeck({ tracks, audioA, audioB, onTrackChange, onFxChange, 
     });
     document.body.classList.toggle('is-warped', warped);
     btnWarp.setAttribute('aria-pressed', String(warped));
-    btnWarp.textContent = warped ? 'WARP ON' : 'WARP 0.72×';
+    btnWarp.textContent = 'WARP';
     metrics.warped = warped;
   }
 
@@ -301,7 +301,6 @@ export function createDeck({ tracks, audioA, audioB, onTrackChange, onFxChange, 
     warped = !warped;
     applyPlaybackRate();
     updateUi();
-    onToast(warped ? 'Warp is on at 0.72x speed.' : 'Warp is off.');
   }
 
   decks.forEach((d, idx) => {

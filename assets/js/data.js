@@ -49,7 +49,7 @@ export const TRACKS = [
     spotifyUrl: 'https://open.spotify.com/track/0h9hgURD0aDTXJugSgWCK1',
     appleUrl: 'https://music.apple.com/us/album/blur-single/1825778235',
     note: 'Single, 2025',
-    lyrics: '[FILL IN: Paste full lyrics for blur here.]',
+    lyrics: 'to be added',
   },
   {
     slot: '02',
@@ -65,7 +65,7 @@ export const TRACKS = [
     spotifyUrl: 'https://open.spotify.com/artist/71gIp38v03TQZOVwrgOEvp',
     appleUrl: 'https://music.apple.com/us/album/dirty-laundry/6774953429',
     note: 'Track 1 from dirty laundry (9 tracks)',
-    lyrics: '[FILL IN: Paste full lyrics for whatever here.]',
+    lyrics: 'to be added',
   },
   {
     slot: '03',
@@ -81,7 +81,7 @@ export const TRACKS = [
     spotifyUrl: 'https://open.spotify.com/artist/71gIp38v03TQZOVwrgOEvp',
     appleUrl: 'https://music.apple.com/us/album/vertigo-single/6788478715',
     note: 'Single · 2026',
-    lyrics: '[FILL IN: Paste full lyrics for vertigo here.]',
+    lyrics: 'to be added',
   },
   {
     slot: '04',
@@ -97,7 +97,7 @@ export const TRACKS = [
     spotifyUrl: 'https://open.spotify.com/artist/71gIp38v03TQZOVwrgOEvp',
     appleUrl: 'https://music.apple.com/us/album/leave-single/1803909312',
     note: 'Debut single · 2025',
-    lyrics: '[FILL IN: Paste full lyrics for leave here.]',
+    lyrics: 'to be added',
   },
 ];
 
