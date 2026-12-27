@@ -150,13 +150,6 @@ export const RELEASES = [
   },
 ];
 
-export const COLUMNS = [
-  { id: 'low', label: 'LOW', sub: '< 250 Hz', kind: 'band', stemLabel: 'DRUMS' },
-  { id: 'mid', label: 'MID', sub: '250–2.2k Hz', kind: 'band', stemLabel: 'BASS' },
-  { id: 'high', label: 'HIGH', sub: '> 2.2k Hz', kind: 'band', stemLabel: 'GUITAR' },
-  { id: 'echo', label: 'ECHO', sub: 'Return A', kind: 'return', stemLabel: 'VOX' },
-];
-
 export const SHOWS = [
   {
     date: '[FILL IN]',

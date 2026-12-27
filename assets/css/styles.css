@@ -305,12 +305,6 @@ code {
   min-width: 0;
 }
 
-.win98-label {
-  font-size: 9px;
-  font-weight: 700;
-  color: #444;
-}
-
 .win98-title {
   font-size: 12px;
   font-weight: 700;
@@ -394,6 +388,10 @@ code {
   cursor: pointer;
   -webkit-appearance: none;
   appearance: none;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  -webkit-user-select: none;
 }
 
 .win98-icon {
@@ -456,10 +454,28 @@ code {
   background: transparent;
   cursor: pointer;
   line-height: 0;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  -webkit-user-select: none;
 }
 
 .gif-warp-btn:hover .gif-88x31 {
   border-color: var(--yellow);
+}
+
+.gif-warp-btn:active .gif-88x31 {
+  transform: scale(0.96);
+}
+
+#badge-warp[aria-pressed='true'] .gif-88x31 {
+  border-color: var(--yellow);
+  box-shadow: 0 0 6px rgba(255, 230, 0, 0.6);
+}
+
+#badge-listen[aria-pressed='true'] .gif-88x31 {
+  border-color: var(--green);
+  box-shadow: 0 0 6px rgba(51, 255, 51, 0.6);
 }
 
 /* CENTER COLUMN */
@@ -884,10 +900,13 @@ code {
   -webkit-appearance: none;
   appearance: none;
   width: 100%;
-  height: 14px;
+  height: 18px;
   margin: 0;
   background: transparent;
   cursor: pointer;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
 }
 
 .win98-seek-row input[type='range']::-webkit-slider-runnable-track,
@@ -906,9 +925,9 @@ code {
 .fx-row input[type='range']::-webkit-slider-thumb {
   -webkit-appearance: none;
   appearance: none;
-  width: 10px;
+  width: 11px;
   height: 16px;
-  margin-top: -6px;
+  margin-top: -5.5px;
   background: var(--win-bg);
   border-top: 2px solid var(--win-hi);
   border-left: 2px solid var(--win-hi);
@@ -930,7 +949,7 @@ code {
 .win98-seek-row input[type='range']::-moz-range-thumb,
 .win98-vol-row input[type='range']::-moz-range-thumb,
 .fx-row input[type='range']::-moz-range-thumb {
-  width: 10px;
+  width: 11px;
   height: 16px;
   border-radius: 0;
   background: var(--win-bg);
@@ -1111,11 +1130,36 @@ body.overload.is-warped .scope-status {
     padding: 8px 6px;
     min-height: 38px;
     font-size: 13px;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+    -webkit-user-select: none;
   }
 
   .win98-btn .win98-icon {
     width: 13px;
     height: 13px;
+  }
+
+  .win98-seek-row input[type='range'],
+  .win98-vol-row input[type='range'],
+  .fx-row input[type='range'] {
+    height: 26px;
+  }
+
+  .win98-seek-row input[type='range']::-webkit-slider-thumb,
+  .win98-vol-row input[type='range']::-webkit-slider-thumb,
+  .fx-row input[type='range']::-webkit-slider-thumb {
+    width: 15px;
+    height: 20px;
+    margin-top: -7.5px;
+  }
+
+  .win98-seek-row input[type='range']::-moz-range-thumb,
+  .win98-vol-row input[type='range']::-moz-range-thumb,
+  .fx-row input[type='range']::-moz-range-thumb {
+    width: 15px;
+    height: 20px;
   }
 
   .win98-vol-bar {
