@@ -1,4 +1,4 @@
-import { LINKS, TRACKS, RELEASES } from './data.js?v=20261226c';
+import { LINKS, TRACKS, RELEASES } from './data.js?v=20261226d';
 import { createOscilloscope } from './crt-canvas.js';
 import { createDeck } from './deck.js';
 
@@ -10,7 +10,6 @@ const ICON_PATHS = {
 };
 
 const el = (id) => document.getElementById(id);
-const toastEl = el('signal-toast');
 const scopeMode = el('scope-mode');
 
 let overload = false;
