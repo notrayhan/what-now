@@ -383,6 +383,26 @@ code {
   border-right: 2px solid var(--win-dk);
   border-bottom: 2px solid var(--win-dk);
   cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.win98-icon {
+  display: block;
+  width: 12px;
+  height: 12px;
+  fill: #000;
+  pointer-events: none;
+}
+
+.win98-icon-play {
+  display: inline-block;
+  vertical-align: -1px;
+  margin-right: 4px;
+  width: 10px;
+  height: 10px;
+  fill: currentColor;
+  pointer-events: none;
 }
 
 .win98-btn:hover {
@@ -515,11 +535,13 @@ code {
   align-items: center;
   gap: 8px;
   margin: 16px auto;
+  width: 100%;
+  box-sizing: border-box;
 }
 
 .badge-88x31-link {
   min-width: 122px;
-  height: 40px;
+  height: 38px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -532,10 +554,17 @@ code {
   line-height: 1.05;
   text-align: center;
   white-space: nowrap;
+  box-sizing: border-box;
   border-top: 2px solid var(--win-hi);
   border-left: 2px solid var(--win-hi);
   border-right: 2px solid var(--win-dk);
   border-bottom: 2px solid var(--win-dk);
+}
+
+.badge-88x31-link span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .badge-88x31-link svg {
@@ -1006,10 +1035,21 @@ body.overload .scope-status {
   .link-buttons {
     order: 4;
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    max-width: 316px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+    max-width: 320px;
     gap: 8px;
-    margin: 14px auto;
+    margin: 12px auto;
+    box-sizing: border-box;
+  }
+
+  .badge-88x31-link {
+    min-width: 0;
+    width: 100%;
+    height: 38px;
+    padding: 0 8px;
+    font-size: 11px;
+    box-sizing: border-box;
   }
 
   .win98-player {
@@ -1020,9 +1060,14 @@ body.overload .scope-status {
   }
 
   .win98-btn {
-    padding: 7px 6px;
-    min-height: 36px;
+    padding: 8px 6px;
+    min-height: 38px;
     font-size: 13px;
+  }
+
+  .win98-btn .win98-icon {
+    width: 13px;
+    height: 13px;
   }
 
   .win98-vol-bar {
@@ -1121,9 +1166,9 @@ body.overload .scope-status {
   }
 
   .badge-88x31-link {
-    min-width: 100%;
-    font-size: 11px;
-    padding: 0 8px;
+    font-size: 10.5px;
+    padding: 0 6px;
+    gap: 5px;
   }
 }
 
