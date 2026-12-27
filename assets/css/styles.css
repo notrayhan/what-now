@@ -789,11 +789,30 @@ code {
   padding-top: 10px;
   border-top: 1px dashed var(--border-dim);
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
   gap: 8px;
   font-size: 11px;
   color: var(--muted);
+}
+
+.site-credit {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--muted);
+  letter-spacing: 0.02em;
+}
+
+.site-credit a {
+  color: var(--muted);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.site-credit a:hover {
+  color: var(--yellow);
 }
 
 /* RIGHT SIDEBAR */

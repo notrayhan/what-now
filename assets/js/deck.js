@@ -144,14 +144,34 @@ export function createDeck({ tracks, audioA, audioB, onTrackChange, onFxChange, 
   function applyPlaybackRate() {
     const rate = warped ? 0.72 : 1;
     decks.forEach((d) => {
-      d.el.playbackRate = rate;
-      if ('preservesPitch' in d.el) d.el.preservesPitch = !warped;
+      if (!d.el.getAttribute('src')) return;
+      try {
+        if ('preservesPitch' in d.el) d.el.preservesPitch = !warped;
+        if ('webkitPreservesPitch' in d.el) d.el.webkitPreservesPitch = !warped;
+        if ('mozPreservesPitch' in d.el) d.el.mozPreservesPitch = !warped;
+        d.el.playbackRate = rate;
+      } catch {
+        // Ignore rate changes if browser rejects
+      }
     });
     document.body.classList.toggle('is-warped', warped);
     btnWarp.setAttribute('aria-pressed', String(warped));
     btnWarp.textContent = 'WARP';
     metrics.warped = warped;
     if (onWarpChange) onWarpChange(warped);
+
+    // On mobile Safari, rate change can pause media element; ensure playback stays active
+    if (playing && !simMode) {
+      const activeEl = decks[activeSlot].el;
+      if (activeEl && activeEl.paused) {
+        activeEl.play().catch(() => {});
+      }
+      window.setTimeout(() => {
+        if (playing && !simMode && activeEl && activeEl.paused) {
+          activeEl.play().catch(() => {});
+        }
+      }, 50);
+    }
   }
 
   function updateUi() {
@@ -194,11 +214,7 @@ export function createDeck({ tracks, audioA, audioB, onTrackChange, onFxChange, 
 
     initAudioGraph();
     if (audioCtx && audioCtx.state === 'suspended') {
-      try {
-        await audioCtx.resume();
-      } catch {
-        // Fallback handles autoplay block
-      }
+      audioCtx.resume().catch(() => {});
     }
 
     if (wasPlaying && !simMode && audioCtx) {
@@ -237,7 +253,9 @@ export function createDeck({ tracks, audioA, audioB, onTrackChange, onFxChange, 
       applyPlaybackRate();
       if (audioCtx) {
         const now = audioCtx.currentTime;
+        slot.gainNode.gain.cancelScheduledValues(now);
         slot.gainNode.gain.setValueAtTime(1, now);
+        decks[1 - activeSlot].gainNode.gain.cancelScheduledValues(now);
         decks[1 - activeSlot].gainNode.gain.setValueAtTime(0, now);
       }
       try {
@@ -299,7 +317,12 @@ export function createDeck({ tracks, audioA, audioB, onTrackChange, onFxChange, 
     syncVol();
   }
 
+  let lastWarpToggle = 0;
   function toggleWarp() {
+    const now = performance.now();
+    if (now - lastWarpToggle < 160) return;
+    lastWarpToggle = now;
+
     warped = !warped;
     if (audioCtx && audioCtx.state === 'suspended') {
       audioCtx.resume().catch(() => {});
@@ -311,8 +334,10 @@ export function createDeck({ tracks, audioA, audioB, onTrackChange, onFxChange, 
   decks.forEach((d, idx) => {
     d.el.addEventListener('error', () => {
       if (idx !== activeSlot) return;
-      simMode = true;
-      updateUi();
+      if (!d.el.currentSrc || d.el.networkState === HTMLMediaElement.NETWORK_NO_SOURCE) {
+        simMode = true;
+        updateUi();
+      }
     });
     d.el.addEventListener('timeupdate', () => {
       if (idx !== activeSlot || simMode) return;
@@ -334,7 +359,6 @@ export function createDeck({ tracks, audioA, audioB, onTrackChange, onFxChange, 
     });
 
     const commitSeek = () => {
-      if (!isSeeking) return;
       const slot = decks[activeSlot];
       const duration = !simMode && Number.isFinite(slot.el.duration) && slot.el.duration > 0 ? slot.el.duration : 30;
       const targetSec = (Number(seekInput.value) / 100) * duration;
@@ -352,7 +376,7 @@ export function createDeck({ tracks, audioA, audioB, onTrackChange, onFxChange, 
   }
 
   btnPrev.addEventListener('click', () => loadTrack(currentIndex - 1, playing));
-  btnPlay.addEventListener('click', () => loadTrack(currentIndex, true));
+  btnPlay.addEventListener('click', togglePlay);
   btnPause.addEventListener('click', pause);
   btnNext.addEventListener('click', () => loadTrack(currentIndex + 1, playing));
   btnMute.addEventListener('click', toggleMute);
