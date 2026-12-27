@@ -1,4 +1,4 @@
-import { LINKS, TRACKS, RELEASES } from './data.js';
+import { LINKS, TRACKS, RELEASES } from './data.js?v=20261226';
 import { createOscilloscope } from './crt-canvas.js';
 import { createDeck } from './deck.js';
 
