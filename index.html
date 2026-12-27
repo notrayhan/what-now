@@ -3,244 +3,223 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>what now — seattle bedroom music</title>
-  <meta name="description" content="what now is a two-person indie shoegaze and dreampop band from Seattle. Stream blur (30k+ streams), dirty laundry, vertigo, and leave.">
+  <title>what now</title>
+  <meta name="description" content="what now is a two-person indie and dreampop band in Seattle. Listen to blur, dirty laundry, vertigo, and leave.">
   <meta property="og:title" content="what now">
-  <meta property="og:description" content="Two-person indie shoegaze and dreampop band based in Seattle.">
+  <meta property="og:description" content="based in seattle, we make music in a bedroom for you to enjoy in your bedroom.">
   <meta property="og:image" content="assets/img/band-road.jpg">
-  <meta name="theme-color" content="#0b0b0f">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230b0b0f'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%239ed176' stroke-width='2.5'/%3E%3Ccircle cx='16' cy='16' r='3.5' fill='%23ff5a26'/%3E%3C/svg%3E">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <meta name="theme-color" content="#000000">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23000'/%3E%3Ccircle cx='16' cy='16' r='11' fill='%23c0c0c0' stroke='%23fff'/%3E%3Ccircle cx='16' cy='16' r='4' fill='%23000'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="assets/css/styles.css">
 </head>
-<body class="crt-booting">
-  <a class="skip-link" href="#deck">Skip to tape deck controls</a>
+<body>
+  <a class="skip-link" href="#music-player">Skip to music player</a>
 
-  <!-- Fullscreen CRT Stage -->
-  <main class="stage" id="stage" aria-label="what now interactive CRT stage">
-    <div class="crt-media" id="crt-media" aria-hidden="true">
-      <div class="crt-backdrop" id="crt-backdrop"></div>
-      <canvas class="crt-canvas" id="crt-canvas"></canvas>
+  <!-- Animated Christmas lights strip (from anlucas.neocities.org/GifFiles) -->
+  <div class="lights-bar" aria-hidden="true"></div>
+
+  <!-- Classic early-2000s scrolling marquee banner -->
+  <div class="marquee-bar" aria-label="Site announcement">
+    <div class="marquee-track">
+      <span>what now &nbsp;&nbsp;&middot;&nbsp;&nbsp; dirty laundry &nbsp;&nbsp;&middot;&nbsp;&nbsp; vertigo &nbsp;&nbsp;&middot;&nbsp;&nbsp; blur &nbsp;&nbsp;&middot;&nbsp;&nbsp; leave &nbsp;&nbsp;&middot;&nbsp;&nbsp; seattle, wa</span>
+      <span aria-hidden="true">what now &nbsp;&nbsp;&middot;&nbsp;&nbsp; dirty laundry &nbsp;&nbsp;&middot;&nbsp;&nbsp; vertigo &nbsp;&nbsp;&middot;&nbsp;&nbsp; blur &nbsp;&nbsp;&middot;&nbsp;&nbsp; leave &nbsp;&nbsp;&middot;&nbsp;&nbsp; seattle, wa</span>
     </div>
+  </div>
 
-    <!-- CRT optical overlays -->
-    <div class="crt-scanlines" aria-hidden="true"></div>
-    <div class="crt-vignette" aria-hidden="true"></div>
-    <div class="crt-powerline" aria-hidden="true"></div>
-
-    <!-- Top pinned corner bar -->
-    <header class="corner-bar">
-      <div class="corner-status" aria-live="polite">
-        <span class="status-dot" id="power-dot" aria-hidden="true"></span>
-        <span class="status-text" id="corner-status-text">SEATTLE, WA</span>
-      </div>
-
-      <nav class="corner-links" aria-label="Streaming and social links" id="corner-links"></nav>
-    </header>
-
-    <!-- Floating 3D center subject -->
-    <section class="hero-stage" aria-label="Featured release">
-      <div class="hero-identity">
-        <h1 class="band-title" id="band-title" data-text="what now">what now</h1>
-        <p class="band-line">Seattle bedroom music. <span class="nowrap">Flagship single: <span class="mono-inline">blur</span>.</span></p>
-      </div>
-
-      <div class="sleeve-scene" id="sleeve-scene">
-        <button class="sleeve-3d" id="sleeve-3d" type="button" aria-label="Play or pause current track from cover art">
-          <span class="sleeve-face sleeve-front">
-            <img id="sleeve-img" src="assets/img/cover-blur.jpg" alt="blur single cover art" width="1000" height="1000">
-            <span class="sleeve-sheen" aria-hidden="true"></span>
-          </span>
-          <span class="sleeve-face sleeve-back" aria-hidden="true">
-            <span class="sleeve-back-title" id="sleeve-back-title">blur</span>
-            <span class="sleeve-back-meta" id="sleeve-back-meta">Single · 2025 · 3:52</span>
-            <span class="sleeve-back-hint">CLICK TO PLAY</span>
-          </span>
-          <span class="sleeve-edge sleeve-edge-right" aria-hidden="true"></span>
-          <span class="sleeve-edge sleeve-edge-left" aria-hidden="true"></span>
-        </button>
-      </div>
-    </section>
-
-    <!-- CRT floating drawer backdrop -->
-    <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
-
-    <!-- Floating CRT Drawers -->
-    <section class="drawer-layer" aria-live="polite">
-      <article class="drawer" id="drawer-listen" role="dialog" aria-modal="true" aria-labelledby="title-listen" hidden>
-        <div class="drawer-head">
-          <h2 id="title-listen">LISTEN</h2>
-          <button class="drawer-close" type="button" data-close-drawer aria-label="Close Listen panel">ESC</button>
+  <!-- 3-column early-2000s web layout (gakhed.com inspired) -->
+  <div class="retro-shell">
+    <!-- LEFT SIDEBAR -->
+    <aside class="sidebar sidebar-left" aria-label="Welcome and music player">
+      <section class="side-box">
+        <h2 class="side-heading">Welcome</h2>
+        <div class="welcome-graphic">
+          <img class="gif-pixel gif-cd" src="assets/img/gifs/music-cd.gif" alt="" width="32" height="26">
+          <img class="gif-88x31" src="assets/img/gifs/bestdesktop.gif" alt="best viewed on desktop" width="88" height="31">
+          <img class="gif-88x31" src="assets/img/gifs/upallnight.gif" alt="Up all night" width="88" height="31">
         </div>
-        <div class="drawer-body" id="listen-content"></div>
-      </article>
+      </section>
 
-      <article class="drawer" id="drawer-shows" role="dialog" aria-modal="true" aria-labelledby="title-shows" hidden>
-        <div class="drawer-head">
-          <h2 id="title-shows">SHOWS</h2>
-          <button class="drawer-close" type="button" data-close-drawer aria-label="Close Shows panel">ESC</button>
+      <!-- Beveled Windows 98 / Winamp-inspired Music Player -->
+      <section class="win98-player" id="music-player" aria-label="Audio preview player">
+        <div class="win98-titlebar">
+          <span>WHAT NOW PLAYER</span>
+          <span class="win98-status-led" id="player-led" aria-hidden="true"></span>
         </div>
-        <div class="drawer-body" id="shows-content"></div>
-      </article>
 
-      <article class="drawer drawer-paper" id="drawer-epk" role="dialog" aria-modal="true" aria-labelledby="title-epk" hidden>
-        <div class="drawer-head">
-          <h2 id="title-epk">EPK / SPEC SHEET</h2>
-          <button class="drawer-close" type="button" data-close-drawer aria-label="Close EPK panel">ESC</button>
+        <div class="win98-body">
+          <div class="win98-screen">
+            <img id="player-cover" src="assets/img/cover-blur.jpg" alt="blur cover art" width="52" height="52">
+            <div class="win98-readout">
+              <div class="win98-label">NOW PLAYING:</div>
+              <div class="win98-title" id="player-title">blur</div>
+              <div class="win98-state" id="player-state">Ready to play</div>
+            </div>
+          </div>
+
+          <div class="win98-time-row">
+            <span id="player-time">00:00 / 00:30</span>
+            <span id="player-track-num">TRACK 1 / 4</span>
+          </div>
+
+          <div class="win98-controls">
+            <button type="button" class="win98-btn" id="btn-prev" aria-label="Previous track">⏮</button>
+            <button type="button" class="win98-btn win98-btn-play" id="btn-play" aria-label="Play" aria-pressed="false">▶</button>
+            <button type="button" class="win98-btn" id="btn-pause" aria-label="Pause">❚❚</button>
+            <button type="button" class="win98-btn" id="btn-next" aria-label="Next track">⏭</button>
+          </div>
+
+          <div class="win98-vol-bar">
+            <button type="button" class="win98-btn win98-btn-sm win98-btn-mute" id="btn-mute" aria-pressed="false">mute</button>
+            <label class="win98-vol-row">
+              <input type="range" id="player-vol" min="0" max="100" value="85" aria-label="Player volume">
+              <span id="val-vol">85%</span>
+            </label>
+          </div>
         </div>
-        <div class="drawer-body" id="epk-content"></div>
-      </article>
+      </section>
 
-      <article class="drawer" id="drawer-lyrics" role="dialog" aria-modal="true" aria-labelledby="title-lyrics" hidden>
-        <div class="drawer-head">
-          <h2 id="title-lyrics">LYRICS</h2>
-          <button class="drawer-close" type="button" data-close-drawer aria-label="Close Lyrics panel">ESC</button>
+      <!-- Beveled Windows 98 / Winamp-style Scope & FX companion panel -->
+      <section class="win98-player win98-fx" aria-label="Scope and audio effects">
+        <div class="win98-titlebar win98-titlebar-green">
+          <span>SCOPE &amp; FX</span>
+          <span class="scope-status" id="scope-mode">CLEAN</span>
         </div>
-        <div class="drawer-body" id="lyrics-content"></div>
-      </article>
-    </section>
-
-    <!-- Easter egg toast readout -->
-    <div class="signal-toast" id="signal-toast" role="status" aria-live="polite" hidden></div>
-  </main>
-
-  <!-- Docked Tactile 4-Track Cassette Deck / Pedalboard -->
-  <footer class="deck" id="deck" aria-label="4-track cassette deck and pedal controls">
-    <div class="deck-chassis">
-      <!-- Corner screws -->
-      <span class="screw screw-tl" aria-hidden="true"></span>
-      <button class="screw screw-tr" id="tape-screw" type="button" aria-label="Tape deck calibration screw" title="Tape screw"></button>
-
-      <!-- Mobile header bar (always visible) -->
-      <div class="deck-mobile-bar">
-        <button class="btn-play-compact" id="mobile-play-btn" type="button" aria-label="Play or pause">
-          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path class="icon-play" d="M7 5l12 7-12 7z"/><path class="icon-pause" d="M7 5h4v14H7zm6 0h4v14h-4z"/></svg>
-        </button>
-        <div class="mobile-track-info">
-          <span class="mobile-track-name" id="mobile-track-name">blur</span>
-          <span class="mobile-track-state" id="mobile-track-state">STOPPED</span>
+        <div class="win98-body">
+          <div class="win98-scope-bezel">
+            <canvas class="scope-canvas" id="scope-canvas" aria-label="Live waveform oscilloscope"></canvas>
+          </div>
+          <div class="fx-sliders">
+            <label class="fx-row">
+              <span>BLUR</span>
+              <input type="range" id="fx-blur" min="0" max="100" value="18">
+              <span class="fx-val" id="val-blur">18%</span>
+            </label>
+            <label class="fx-row">
+              <span>FUZZ</span>
+              <input type="range" id="fx-fuzz" min="0" max="100" value="14">
+              <span class="fx-val" id="val-fuzz">14%</span>
+            </label>
+            <label class="fx-row">
+              <span>ECHO</span>
+              <input type="range" id="fx-echo" min="0" max="100" value="22">
+              <span class="fx-val" id="val-echo">22%</span>
+            </label>
+          </div>
+          <button type="button" class="win98-btn win98-btn-warp" id="btn-warp" aria-pressed="false">WARP 0.72×</button>
         </div>
-        <button class="deck-toggle-btn" id="deck-toggle-btn" type="button" aria-expanded="false" aria-controls="deck-grid">FX &amp; TAPE</button>
-      </div>
+      </section>
 
-      <!-- Main hardware deck grid -->
-      <div class="deck-grid" id="deck-grid">
-        <!-- Bay 1: Cassette Window + Dual VU -->
-        <div class="deck-bay deck-cassette-bay">
-          <button class="cassette" id="cassette-btn" type="button" aria-label="Toggle warped tape speed mode">
-            <span class="cassette-label" id="cassette-label">
-              <span class="cassette-side">SIDE A</span>
-              <span class="cassette-title" id="cassette-title">blur</span>
-            </span>
-            <span class="cassette-window">
-              <span class="reel reel-left" aria-hidden="true">
-                <span class="reel-hub"></span>
-              </span>
-              <span class="tape-strip" aria-hidden="true">
-                <span class="tape-note" id="tape-note"></span>
-              </span>
-              <span class="reel reel-right" aria-hidden="true">
-                <span class="reel-hub"></span>
-              </span>
-            </span>
+      <!-- Live Seattle clock matching the visitor counter LED style -->
+      <section class="side-box clock-box" aria-label="Seattle local time">
+        <div class="clock-label">seattle time</div>
+        <div class="clock-digits" id="seattle-clock">--:--:--</div>
+        <div class="clock-date" id="seattle-date">--- --</div>
+      </section>
+    </aside>
+
+    <!-- CENTER MAIN COLUMN -->
+    <main class="main-col" id="main-col">
+      <header class="hero-header">
+        <h1 class="wordmark" id="wordmark" aria-label="what now">WHAT NOW</h1>
+
+        <nav class="pipe-nav" aria-label="Main navigation">
+          <button type="button" class="pipe-link" data-tab="home" aria-current="page">Home</button>
+          <span aria-hidden="true">|</span>
+          <button type="button" class="pipe-link" data-tab="music">Music</button>
+          <span aria-hidden="true">|</span>
+          <button type="button" class="pipe-link" data-tab="lyrics">Lyrics</button>
+        </nav>
+      </header>
+
+      <!-- HOME VIEW -->
+      <section class="tab-panel" id="tab-home">
+        <figure class="framed-photo">
+          <img src="assets/img/band-road.jpg" alt="what now duo standing on a night road in Seattle" width="1200" height="800">
+        </figure>
+
+        <!-- Prominent Linktree buttons (real links only — no empty Bandcamp button) -->
+        <nav class="link-buttons" id="link-buttons" aria-label="Streaming and social links"></nav>
+
+        <!-- Retro audio GIF badges tucked under streaming links -->
+        <div class="center-badges">
+          <button type="button" class="gif-warp-btn" id="badge-listen" title="play preview" aria-label="play or pause preview">
+            <img class="gif-88x31" src="assets/img/gifs/listen-88x31.gif" alt="listen" width="88" height="31">
           </button>
-
-          <div class="vu-panel" aria-label="Output level meters">
-            <div class="vu-row">
-              <span class="vu-lbl">L</span>
-              <div class="vu-track"><div class="vu-bar" id="vu-left"></div></div>
-            </div>
-            <div class="vu-row">
-              <span class="vu-lbl">R</span>
-              <div class="vu-track"><div class="vu-bar" id="vu-right"></div></div>
-            </div>
-          </div>
+          <button type="button" class="gif-warp-btn" id="badge-warp" title="cassette tape" aria-label="toggle warped tape mode">
+            <img class="gif-88x31" src="assets/img/gifs/cassette.gif" alt="cassette tape" width="88" height="31">
+          </button>
         </div>
 
-        <!-- Bay 2: LCD Readout + Transport + Track Slots -->
-        <div class="deck-bay deck-transport-bay">
-          <div class="lcd" aria-live="polite">
-            <div class="lcd-top">
-              <span class="lcd-state" id="lcd-state">STOPPED</span>
-              <span class="lcd-time" id="lcd-time">00:00 / 00:30</span>
-            </div>
-            <div class="lcd-track" id="lcd-track">01 · blur — single (2025)</div>
-          </div>
-
-          <div class="transport-row">
-            <button class="hw-btn" id="btn-prev" type="button" aria-label="Previous track">
-              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6h2v12H6zm3.5 6L18 6v12z"/></svg>
-            </button>
-            <button class="hw-btn hw-btn-play" id="btn-play" type="button" aria-label="Play" aria-pressed="false">
-              <span class="led led-rec" id="play-led" aria-hidden="true"></span>
-              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path class="icon-play" d="M7 5l12 7-12 7z"/><path class="icon-pause" d="M7 5h4v14H7zm6 0h4v14h-4z"/></svg>
-              <span class="hw-btn-text" id="btn-play-text">PLAY</span>
-            </button>
-            <button class="hw-btn" id="btn-next" type="button" aria-label="Next track">
-              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 6h2v12h-2zM6 6l8.5 6L6 18z"/></svg>
-            </button>
-            <button class="hw-btn hw-btn-sm" id="btn-mute" type="button" aria-label="Mute audio" aria-pressed="false">MUTE</button>
-          </div>
-
-          <div class="track-slots" id="track-slots" role="group" aria-label="Track selector"></div>
+        <!-- Real retro LED visitor counter (backed by abacus.jasoncameron.dev) -->
+        <div class="visitor-box" aria-label="Visitor counter">
+          <span class="visitor-label">VISITORS</span>
+          <span class="visitor-digits" id="visitor-count">------</span>
+          <img class="gif-88x31" src="assets/img/gifs/stat-counter.gif" alt="" width="88" height="31">
         </div>
+      </section>
 
-        <!-- Bay 3: Rotary Pedal Knobs -->
-        <div class="deck-bay deck-knobs-bay" role="group" aria-label="Effect knobs">
-          <div class="knob-unit">
-            <div class="knob" id="knob-blur" role="slider" tabindex="0" aria-label="Blur and bloom amount" aria-valuemin="0" aria-valuemax="100" aria-valuenow="18" data-fx="blur">
-              <span class="knob-ring" aria-hidden="true"></span>
-              <span class="knob-cap" aria-hidden="true"><span class="knob-marker"></span></span>
-            </div>
-            <span class="knob-label">BLUR</span>
-            <span class="knob-val" id="val-blur">18%</span>
-          </div>
+      <!-- MUSIC VIEW -->
+      <section class="tab-panel" id="tab-music" hidden>
+        <h2 class="section-heading">DISCOGRAPHY</h2>
+        <div id="music-content"></div>
+      </section>
 
-          <div class="knob-unit">
-            <div class="knob" id="knob-fuzz" role="slider" tabindex="0" aria-label="Fuzz and chromatic split amount" aria-valuemin="0" aria-valuemax="100" aria-valuenow="14" data-fx="fuzz">
-              <span class="knob-ring" aria-hidden="true"></span>
-              <span class="knob-cap" aria-hidden="true"><span class="knob-marker"></span></span>
-            </div>
-            <span class="knob-label">FUZZ</span>
-            <span class="knob-val" id="val-fuzz">14%</span>
-          </div>
+      <!-- LYRICS VIEW -->
+      <section class="tab-panel" id="tab-lyrics" hidden>
+        <h2 class="section-heading">LYRICS</h2>
+        <div id="lyrics-content"></div>
+      </section>
 
-          <div class="knob-unit">
-            <div class="knob" id="knob-echo" role="slider" tabindex="0" aria-label="Tone filter and echo amount" aria-valuemin="0" aria-valuemax="100" aria-valuenow="12" data-fx="echo">
-              <span class="knob-ring" aria-hidden="true"></span>
-              <span class="knob-cap" aria-hidden="true"><span class="knob-marker"></span></span>
-            </div>
-            <span class="knob-label">ECHO</span>
-            <span class="knob-val" id="val-echo">12%</span>
-          </div>
+      <footer class="retro-footer">
+        <img class="gif-88x31" src="assets/img/gifs/raining-stars.gif" alt="Raining stars" width="88" height="31">
+      </footer>
+    </main>
+
+    <!-- RIGHT SIDEBAR -->
+    <aside class="sidebar sidebar-right" aria-label="Latest album and FX scope">
+      <section class="side-box">
+        <h2 class="side-heading">LATEST ALBUM</h2>
+        <img class="side-cover" src="assets/img/cover-dirty-laundry.jpg" alt="dirty laundry album cover" width="200" height="200">
+        <div class="side-album-title">dirty laundry</div>
+        <div class="side-album-date">June 2026</div>
+        <button type="button" class="win98-btn side-play-btn" data-play-id="whatever">▶ play track 1</button>
+        <ol class="side-tracklist">
+          <li>whatever</li>
+          <li>stuck on you</li>
+          <li>blur (remastered)</li>
+          <li>station</li>
+          <li>static</li>
+          <li>junction</li>
+          <li>baby blue</li>
+          <li>trustfall</li>
+          <li>sick</li>
+        </ol>
+      </section>
+
+      <section class="side-box">
+        <h2 class="side-heading">TOP SINGLE</h2>
+        <div class="featured-wrap">
+          <img class="side-cover" src="assets/img/cover-blur.jpg" alt="blur single cover" width="200" height="200">
         </div>
-      </div>
+        <div class="side-album-title">blur</div>
+        <div class="side-album-date">July 2025, 3:52</div>
+        <button type="button" class="win98-btn side-play-btn" data-play-id="blur">▶ play blur</button>
+      </section>
 
-      <!-- Bottom Footswitch LED Bar -->
-      <nav class="footswitch-bar" aria-label="Site sections">
-        <button class="footswitch" type="button" data-drawer="listen" aria-expanded="false" aria-controls="drawer-listen">
-          <span class="led led-green" aria-hidden="true"></span>
-          <span>LISTEN</span>
-        </button>
-        <button class="footswitch" type="button" data-drawer="shows" aria-expanded="false" aria-controls="drawer-shows">
-          <span class="led led-amber" aria-hidden="true"></span>
-          <span>SHOWS</span>
-        </button>
-        <button class="footswitch" type="button" data-drawer="epk" aria-expanded="false" aria-controls="drawer-epk">
-          <span class="led led-orange" aria-hidden="true"></span>
-          <span>EPK</span>
-        </button>
-        <button class="footswitch" type="button" data-drawer="lyrics" aria-expanded="false" aria-controls="drawer-lyrics">
-          <span class="led led-slate" aria-hidden="true"></span>
-          <span>LYRICS</span>
-        </button>
-      </nav>
-    </div>
-  </footer>
+      <section class="side-box side-decor" aria-hidden="true">
+        <div class="tv-decor">
+          <img class="gif-pixel gif-tv" src="assets/img/gifs/tv-gray.gif" alt="" width="61" height="48">
+          <img class="gif-pixel gif-tree" src="assets/img/gifs/christmas-tree.gif" alt="" width="38" height="58">
+          <img class="gif-pixel gif-notes" src="assets/img/gifs/music-notes.gif" alt="" width="50" height="81">
+        </div>
+      </section>
+    </aside>
+  </div>
 
-  <audio id="audio-el" preload="metadata" crossorigin="anonymous"></audio>
+  <div class="signal-toast" id="signal-toast" role="status" aria-live="polite" hidden></div>
+
+  <audio id="audio-a" preload="metadata" crossorigin="anonymous" loop></audio>
+  <audio id="audio-b" preload="metadata" crossorigin="anonymous" loop></audio>
   <script type="module" src="assets/js/main.js"></script>
 </body>
 </html>

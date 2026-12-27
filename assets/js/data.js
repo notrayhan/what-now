@@ -5,7 +5,7 @@ export const BAND = {
   tagline: 'based in seattle, we make music in a bedroom for you to enjoy in your bedroom.',
   streamsHighlight: '30,000+ streams on blur',
   members: '[FILL IN: Duo member names and instruments]',
-  bio: 'what now is a two-person band recording late at night in a Seattle bedroom. Their flagship single blur has passed 30,000 streams across major platforms. [FILL IN: add two or three sentences about how you met, gear, or influences.]',
+  bio: 'what now is a two-person band recording in Seattle. [FILL IN: add two or three sentences about how you met, gear, or influences.]',
   bookingEmail: '[FILL IN: booking@yourdomain.com]',
   pressPhotos: [
     {
@@ -48,7 +48,7 @@ export const TRACKS = [
     accent: '#ff5a26',
     spotifyUrl: 'https://open.spotify.com/track/0h9hgURD0aDTXJugSgWCK1',
     appleUrl: 'https://music.apple.com/us/album/blur-single/1825778235',
-    note: 'Flagship single · 30k+ streams',
+    note: 'Single, 2025',
     lyrics: '[FILL IN: Paste full lyrics for blur here.]',
   },
   {
@@ -148,6 +148,13 @@ export const RELEASES = [
     trackSlotId: 'leave',
     tracks: ['leave'],
   },
+];
+
+export const COLUMNS = [
+  { id: 'low', label: 'LOW', sub: '< 250 Hz', kind: 'band', stemLabel: 'DRUMS' },
+  { id: 'mid', label: 'MID', sub: '250–2.2k Hz', kind: 'band', stemLabel: 'BASS' },
+  { id: 'high', label: 'HIGH', sub: '> 2.2k Hz', kind: 'band', stemLabel: 'GUITAR' },
+  { id: 'echo', label: 'ECHO', sub: 'Return A', kind: 'return', stemLabel: 'VOX' },
 ];
 
 export const SHOWS = [
