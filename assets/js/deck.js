@@ -301,6 +301,9 @@ export function createDeck({ tracks, audioA, audioB, onTrackChange, onFxChange, 
 
   function toggleWarp() {
     warped = !warped;
+    if (audioCtx && audioCtx.state === 'suspended') {
+      audioCtx.resume().catch(() => {});
+    }
     applyPlaybackRate();
     updateUi();
   }

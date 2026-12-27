@@ -31,7 +31,7 @@ export const LINKS = [
   { id: 'apple', label: 'Apple Music', url: 'https://music.apple.com/us/artist/what-now/1803892235' },
   { id: 'bandcamp', label: 'Bandcamp', url: '', placeholder: '[FILL IN: Bandcamp URL]' },
   { id: 'instagram', label: 'Instagram', url: 'https://www.instagram.com/whatnowaudio' },
-  { id: 'tiktok', label: 'TikTok', url: 'https://www.tiktok.com/@officialwhatnow' },
+  { id: 'tiktok', label: 'TikTok', url: 'https://www.tiktok.com/@whatnowaudio' },
 ];
 
 export const TRACKS = [
